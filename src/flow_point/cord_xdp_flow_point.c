@@ -3,7 +3,6 @@
 #include <flow_point/cord_xdp_flow_point.h>
 #include <xdp/libxdp.h>
 #include <cord_error.h>
-#include <string.h>
 
 static cord_retval_t CordXdpFlowPoint_rx_(CordXdpFlowPoint * const self, uint16_t queue_id, void *buffer, size_t len, ssize_t *rx_packets)
 {
@@ -17,10 +16,9 @@ static cord_retval_t CordXdpFlowPoint_rx_(CordXdpFlowPoint * const self, uint16_
     struct cord_xdp_socket_info *xsk_info = *(self->xsk_info);
     uint32_t idx_rx = 0, idx_fq = 0;
     uint32_t received, stock_frames;
-    int ret;
 
+    // Receive packets from kernel
     received = xsk_ring_cons__peek(&xsk_info->rx, len, &idx_rx);
-
     if (received > 0)
     {
         for (uint32_t i = 0; i < received; i++)
@@ -35,17 +33,32 @@ static cord_retval_t CordXdpFlowPoint_rx_(CordXdpFlowPoint * const self, uint16_
         xsk_ring_cons__release(&xsk_info->rx, received);
     }
 
+    // Refill the Fill Ring with free UMEM frames
     stock_frames = xsk_prod_nb_free(&xsk_info->fq, xsk_info->free_frames_rx);
     if (stock_frames > 0)
     {
-        ret = xsk_ring_prod__reserve(&xsk_info->fq, stock_frames, &idx_fq);
-        while ((uint32_t)ret != stock_frames)
-            ret = xsk_ring_prod__reserve(&xsk_info->fq, stock_frames, &idx_fq);
+        uint32_t reserved = xsk_ring_prod__reserve(&xsk_info->fq, stock_frames, &idx_fq);
+        if (reserved > 0)
+        {
+            uint32_t allocated = 0;
+            for (uint32_t i = 0; i < reserved; i++)
+            {
+                uint64_t addr = cord_xdp_alloc_frame_rx(xsk_info);
+                *xsk_ring_prod__fill_addr(&xsk_info->fq, idx_fq++) = addr;
+                allocated++;
+            }
 
-        for (uint32_t i = 0; i < stock_frames; i++)
-            *xsk_ring_prod__fill_addr(&xsk_info->fq, idx_fq++) = cord_xdp_alloc_frame_rx(xsk_info);
+            if (allocated > 0)
+            {
+                xsk_ring_prod__submit(&xsk_info->fq, allocated);
 
-        xsk_ring_prod__submit(&xsk_info->fq, stock_frames);
+                // Kernel wakeup check
+                if (xsk_ring_prod__needs_wakeup(&xsk_info->fq))
+                {
+                    recvfrom(xsk_socket__fd(xsk_info->xsk), NULL, 0, MSG_DONTWAIT, NULL, NULL);
+                }
+            }
+        }
     }
 
     *rx_packets = received;
@@ -63,9 +76,9 @@ static cord_retval_t CordXdpFlowPoint_tx_(CordXdpFlowPoint * const self, uint16_
     struct cord_xdp_pkt_desc *pkt_descs = (struct cord_xdp_pkt_desc *)buffer;
     struct cord_xdp_socket_info *xsk_info = *(self->xsk_info);
     uint32_t idx_tx = 0, idx_cq = 0;
-    uint32_t ret;
     uint32_t completed;
 
+    // Drain Completion Ring to free UMEM frames used by previous TX operations
     completed = xsk_ring_cons__peek(&xsk_info->cq, xsk_info->comp_ring_size, &idx_cq);
     if (completed > 0)
     {
@@ -75,19 +88,27 @@ static cord_retval_t CordXdpFlowPoint_tx_(CordXdpFlowPoint * const self, uint16_
         xsk_ring_cons__release(&xsk_info->cq, completed);
     }
 
-    ret = xsk_ring_prod__reserve(&xsk_info->tx, len, &idx_tx);
-    if (ret == 0)
+    if (len == 0)
     {
         *tx_packets = 0;
         return CORD_OK;
     }
 
-    for (uint32_t i = 0; i < ret; i++)
+    // Reserve TX ring slots
+    uint32_t reserved = xsk_ring_prod__reserve(&xsk_info->tx, len, &idx_tx);
+    if (reserved == 0)
+    {
+        *tx_packets = 0;
+        return CORD_OK;
+    }
+
+    uint32_t sent = 0;
+    for (uint32_t i = 0; i < reserved; i++)
     {
         uint64_t tx_addr = cord_xdp_alloc_frame_tx(xsk_info);
         if (tx_addr == UINT64_MAX)
         {
-            ret = i;
+            // Out of TX frames - handle remaining reserved slots safely
             break;
         }
 
@@ -100,13 +121,21 @@ static cord_retval_t CordXdpFlowPoint_tx_(CordXdpFlowPoint * const self, uint16_
         struct xdp_desc *tx_desc = xsk_ring_prod__tx_desc(&xsk_info->tx, idx_tx++);
         tx_desc->addr = tx_addr;
         tx_desc->len = pkt_descs[i].len;
+        sent++;
     }
 
-    xsk_ring_prod__submit(&xsk_info->tx, ret);
+    if (sent > 0)
+    {
+        xsk_ring_prod__submit(&xsk_info->tx, sent);
 
-    sendto(xsk_socket__fd(xsk_info->xsk), NULL, 0, MSG_DONTWAIT, NULL, 0);
+        // Kick kernel only if needed
+        if (xsk_ring_prod__needs_wakeup(&xsk_info->tx))
+        {
+            sendto(xsk_socket__fd(xsk_info->xsk), NULL, 0, MSG_DONTWAIT, NULL, 0);
+        }
+    }
 
-    *tx_packets = ret;
+    *tx_packets = sent;
     return CORD_OK;
 }
 
