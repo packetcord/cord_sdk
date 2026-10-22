@@ -43,12 +43,12 @@ void CordL2Tpacketv3FlowPoint_dtor(CordL2Tpacketv3FlowPoint * const self);
 
 #define CORD_L2_TPACKETV3_FLOW_POINT_ENSURE_INBOUND(self) (CordL2Tpacketv3FlowPoint_ensure_packet_inbound(self))
 
-static inline cord_retval_t CordL2Tpacketv3FlowPoint_ensure_packet_inbound(CordFlowPoint const * const self)
+static inline bool CordL2Tpacketv3FlowPoint_ensure_packet_inbound(CordFlowPoint const * const self)
 {
     if (((CordL2Tpacketv3FlowPoint *)self)->anchor_bind_addr.sll_pkttype == PACKET_OUTGOING)
-        return CORD_ERR;
+        return false;
     else
-        return CORD_OK;
+        return true;
 }
 
 #endif // CORD_L2_TPACKETV3_FLOW_POINT_H

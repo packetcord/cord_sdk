@@ -121,13 +121,15 @@ void CordL3RawSocketFlowPoint_ctor(CordL3RawSocketFlowPoint * const self,
         CORD_ERROR("[CordL3RawSocketFlowPoint] bind()");
     }
 
-    int enable = 1;
-    if (setsockopt(self->base.io_handle, SOL_PACKET, PACKET_IGNORE_OUTGOING, &enable, sizeof(enable)) < 0)
+#ifndef ENABLE_BIDI_MODE
+    int ignore_outgoing = 1;
+    if (setsockopt(self->base.io_handle, SOL_PACKET, PACKET_IGNORE_OUTGOING, &ignore_outgoing, sizeof(ignore_outgoing)) < 0)
     {
         CORD_ERROR("[CordL3RawSocketFlowPoint] setsockopt(PACKET_IGNORE_OUTGOING)");
         CORD_CLOSE(self->base.io_handle);
         CORD_EXIT(EXIT_FAILURE);
     }
+#endif
 
     fcntl(self->base.io_handle, F_SETFL, O_NONBLOCK);
 }

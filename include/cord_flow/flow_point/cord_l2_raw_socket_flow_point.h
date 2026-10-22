@@ -29,7 +29,6 @@ typedef struct CordL2RawSocketFlowPoint
     const char *anchor_iface_name;
     struct sockaddr_ll anchor_bind_addr;
     int fanout_id;
-    void *ring;
     void *params;
 } CordL2RawSocketFlowPoint;
 
@@ -39,14 +38,14 @@ void CordL2RawSocketFlowPoint_ctor(CordL2RawSocketFlowPoint * const self,
 
 void CordL2RawSocketFlowPoint_dtor(CordL2RawSocketFlowPoint * const self);
 
-#define CORD_L2_RAW_SOCKET_FLOW_POINT_ENSURE_INBOUD(self) (CordL2RawSocketFlowPoint_ensure_packet_inboud(self))
+#define CORD_L2_RAW_SOCKET_FLOW_POINT_ENSURE_INBOUND(self) (CordL2RawSocketFlowPoint_ensure_packet_inbound(self))
 
-static inline cord_retval_t CordL2RawSocketFlowPoint_ensure_packet_inboud(CordFlowPoint const * const self)
+static inline bool CordL2RawSocketFlowPoint_ensure_packet_inbound(CordFlowPoint const * const self)
 {
     if (((CordL2RawSocketFlowPoint *)self)->anchor_bind_addr.sll_pkttype == PACKET_OUTGOING)
-        return CORD_ERR;
+        return false;
     else
-        return CORD_OK;
+        return true;
 }
 
 #endif // CORD_L2_RAW_SOCKET_FLOW_POINT_H

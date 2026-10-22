@@ -180,6 +180,7 @@ void CordL2Tpacketv3FlowPoint_ctor(CordL2Tpacketv3FlowPoint * const self,
         CORD_ERROR("[CordL2Tpacketv3FlowPoint] bind()");
     }
 
+#ifndef ENABLE_BIDI_MODE
     int ignore_outgoing = 1;
     if (setsockopt(self->base.io_handle, SOL_PACKET, PACKET_IGNORE_OUTGOING, &ignore_outgoing, sizeof(ignore_outgoing)) < 0)
     {
@@ -187,7 +188,8 @@ void CordL2Tpacketv3FlowPoint_ctor(CordL2Tpacketv3FlowPoint * const self,
         CORD_CLOSE(self->base.io_handle);
         CORD_EXIT(EXIT_FAILURE);
     }
-    
+#endif
+
     (*rx_ring)->fd = self->base.io_handle;
     if (setsockopt(self->base.io_handle, SOL_PACKET, PACKET_RX_RING, &((*rx_ring)->req), sizeof((*rx_ring)->req)) < 0)
     {
