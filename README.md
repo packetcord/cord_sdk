@@ -8,7 +8,7 @@
 
 **High-Performance Packet Flow Programming Framework**
 
-A modular component of the PacketCord.io ecosystem, providing comprehensive abstractions for packet processing with receive-match-action-transmit logic. Designed for cross-platform deployment from high-end servers to resource-constrained embedded systems and specialized network hardware.
+A modular component of the PacketCord.io ecosystem, providing comprehensive abstractions for packet processing with receive-match-action-transmit logic. Designed for cross-platform deployment from high-end servers to resource-constrained embedded system and specialised network hardware.
 
 ---
 
