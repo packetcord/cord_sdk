@@ -1,7 +1,12 @@
 cmake_minimum_required(VERSION 3.16)
 project(cord_flow C)
 
-set(CMAKE_C_STANDARD 23)
+if(CMAKE_C_COMPILER_ID STREQUAL "GNU" AND CMAKE_C_COMPILER_VERSION VERSION_LESS "9.1")
+  set(CMAKE_C_STANDARD 11 CACHE STRING "" FORCE)
+else()
+  set(CMAKE_C_STANDARD 23 CACHE STRING "" FORCE)
+endif()
+
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # ---------------------------------------------------------------------
