@@ -14,7 +14,7 @@ cmake ..
 make
 ```
 
-## Build (with DPDK support)
+## Build (DPDK support)
 ```bash
 git clone https://github.com/packetcord/cord_sdk.git
 cd cord_sdk
@@ -23,7 +23,7 @@ cmake .. -DENABLE_DPDK_DATAPLANE=ON --fresh
 make
 ```
 
-## Build (with XPD and eBPF support)
+## Build (XDP and eBPF support)
 ```bash
 git clone https://github.com/packetcord/cord_sdk.git
 cd cord_sdk
