@@ -4,6 +4,7 @@
 #include <cord_flow/flow_point/cord_xdp_flow_point.h>
 #include <cord_flow/memory/cord_memory.h>
 #include <cord_flow/match/cord_match.h>
+#include <cord_flow/action/cord_action.h>
 #include <cord_flow/protocol_headers/cord_l2_protocols.h>
 #include <cord_flow/protocol_headers/cord_l3_protocols.h>
 #include <cord_flow/protocol_headers/cord_l4_protocols.h>

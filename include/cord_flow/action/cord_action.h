@@ -133,27 +133,6 @@ bool cord_compare_icmp_echo_request(const cord_icmp_hdr_t *icmp);
 bool cord_compare_icmp_echo_reply(const cord_icmp_hdr_t *icmp);
 bool cord_compare_icmp_dest_unreachable(const cord_icmp_hdr_t *icmp);
 
-// Tunneling Protocol Match Functions
-bool cord_compare_gre_checksum_present(const cord_gre_hdr_t *gre);
-bool cord_compare_gre_key_present(const cord_gre_hdr_t *gre);
-bool cord_compare_gre_sequence_present(const cord_gre_hdr_t *gre);
-bool cord_compare_gre_protocol(const cord_gre_hdr_t *gre, uint16_t protocol);
-
-bool cord_compare_vxlan_vni(const cord_vxlan_hdr_t *vxlan, uint32_t vni);
-bool cord_compare_vxlan_flags(const cord_vxlan_hdr_t *vxlan, uint8_t flags);
-
-bool cord_compare_gtpu_teid(const cord_gtpu_hdr_t *gtpu, uint32_t teid);
-bool cord_compare_gtpu_msg_type(const cord_gtpu_hdr_t *gtpu, uint8_t msg_type);
-
-// VoIP Protocol Match Functions  
-bool cord_compare_rtp_version(const cord_rtp_hdr_t *rtp, uint8_t version);
-bool cord_compare_rtp_payload_type(const cord_rtp_hdr_t *rtp, uint8_t pt);
-bool cord_compare_rtp_ssrc(const cord_rtp_hdr_t *rtp, uint32_t ssrc);
-bool cord_compare_rtp_marker(const cord_rtp_hdr_t *rtp);
-
-bool cord_compare_rtcp_packet_type(const cord_rtcp_hdr_t *rtcp, uint8_t type);
-bool cord_compare_rtcp_version(const cord_rtcp_hdr_t *rtcp, uint8_t version);
-
 // Ethernet multicast or broadcast
 bool cord_compare_if_is_multicast(const cord_mac_addr_t *mac_addr);
 bool cord_compare_if_is_broadcast(const cord_mac_addr_t *mac_addr);
