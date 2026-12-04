@@ -1,7 +1,3 @@
-//
-// Add _Generic compile time polymorphism
-//
-
 #include <flow_point/cord_flow_point.h>
 #include <cord_retval.h>
 

@@ -4,6 +4,8 @@
 
 #include <cord_flow/flow_point/cord_l3_stack_inject_flow_point.h>
 #include <cord_flow/protocol_headers/cord_protocol_headers.h>
+#include <cord_flow/match/cord_match.h>
+#include <cord_flow/action/cord_action.h>
 #include <cord_flow/cord_retval.h>
 
 #define MTU_SIZE            1420
@@ -23,7 +25,7 @@
 
 static struct
 {
-    CordL3StackInjectFlowPoint *l3_ci;
+    CordFlowPoint *l3_ci;
 } cord_app_context;
 
 static void cord_app_setup(void)
@@ -53,7 +55,7 @@ int main()
     const int outer_payload_len = inner_total_len;
     const int outer_total_len = sizeof(cord_ipv4_hdr_t) + sizeof(cord_udp_hdr_t) + outer_payload_len;
 
-    // Layer offsets using cord-craft structures
+    // Layer offsets
     cord_ipv4_hdr_t *outer_ip = (cord_ipv4_hdr_t *) buffer;
     cord_udp_hdr_t *outer_udp = (cord_udp_hdr_t *) (buffer + sizeof(cord_ipv4_hdr_t));
     uint8_t *encapsulated = buffer + sizeof(cord_ipv4_hdr_t) + sizeof(cord_udp_hdr_t);
@@ -66,7 +68,7 @@ int main()
     // Copy payload
     for (uint8_t n = 0; n < PAYLOAD_LEN; n++) inner_payload[n] = PAYLOAD[n];
 
-    // Build inner IP header using cord-craft structure
+    // Build inner IP header
     inner_ip->version = 4;
     inner_ip->ihl = 5; // Base header
     inner_ip->tos = 0;
@@ -79,14 +81,14 @@ int main()
     inner_ip->daddr.addr = inet_addr(INNER_DEST_IP);
     inner_ip->check = cord_htons(cord_calculate_ipv4_checksum(inner_ip));
 
-    // Build inner UDP header using cord-craft structure
+    // Build inner UDP header
     inner_udp->source = cord_htons(INNER_SOURCE_PORT);
     inner_udp->dest = cord_htons(INNER_DEST_PORT);
     inner_udp->len = cord_htons(sizeof(cord_udp_hdr_t) + inner_payload_len);
     inner_udp->check = 0;
     inner_udp->check = cord_htons(cord_calculate_udp_checksum_ipv4(inner_ip));
 
-    // Build outer IP header using cord-craft structure
+    // Build outer IP header
     outer_ip->version = 4;
     outer_ip->ihl = 5; // Base header as well
     outer_ip->tos = 0;
@@ -99,7 +101,7 @@ int main()
     outer_ip->daddr.addr = inet_addr(OUTER_DEST_IP);
     outer_ip->check = cord_htons(cord_calculate_ipv4_checksum(outer_ip));
 
-    // Build outer UDP header using cord-craft structure
+    // Build outer UDP header
     outer_udp->source = cord_htons(OUTER_SOURCE_PORT);
     outer_udp->dest = cord_htons(OUTER_DEST_PORT);
     outer_udp->len = cord_htons(sizeof(cord_udp_hdr_t) + outer_payload_len);
@@ -109,8 +111,8 @@ int main()
     cord_ipv4_hdr_t *outer_ip_hdr = cord_header_ipv4(buffer);
     CORD_L3_STACK_INJECT_FLOW_POINT_SET_TARGET_IPV4(cord_app_context.l3_ci, cord_get_field_ipv4_dst_addr(outer_ip_hdr));
 
-    CORD_LOG("[CordApp] Transmitting the crafted pseudo-tunnel packet...\n");
-    cord_retval = CORD_FLOW_POINT_TX(cord_app_context.l3_ci, buffer, cord_get_field_ipv4_total_length_ntohs(outer_ip_hdr), &tx_bytes);
+    CORD_LOG("[CordApp] Transmitting the pseudo-tunnel packet...\n");
+    cord_retval = CORD_FLOW_POINT_TX(cord_app_context.l3_ci, 0, buffer, cord_get_field_ipv4_total_length_ntohs(outer_ip_hdr), &tx_bytes);
     if (cord_retval != CORD_OK)
     {
         // Handle the error

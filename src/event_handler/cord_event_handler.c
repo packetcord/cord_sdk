@@ -1,7 +1,3 @@
-//
-// Add _Generic compile time polymorphism
-//
-
 #include <event_handler/cord_event_handler.h>
 
 static cord_retval_t CordEventHandler_register_flow_point_(CordEventHandler * const self, CordFlowPoint *fp)

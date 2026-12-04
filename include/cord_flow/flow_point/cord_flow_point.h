@@ -1,7 +1,3 @@
-//
-// Add _Generic compile time polymorphism
-//
-
 #ifndef CORD_FLOW_POINT_H
 #define CORD_FLOW_POINT_H
 

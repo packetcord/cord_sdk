@@ -1,7 +1,3 @@
-//
-// Add _Generic compile time polymorphism
-//
-
 #ifndef CORD_EVENT_HANDLER_H
 #define CORD_EVENT_HANDLER_H
 

@@ -38,7 +38,7 @@ endif()
 add_subdirectory(l3_udp_tunnel)
 add_subdirectory(l3_tcp_tunnel)
 add_subdirectory(l3_sctp_tunnel)
-#add_subdirectory(l3_pseudo_tunnel)
+add_subdirectory(l3_pseudo_tunnel)
 
 if(ENABLE_OPENCL)
   add_subdirectory(ids_opencl)
