@@ -1,9 +1,9 @@
-#include <cord_flow/event_handler/cord_linux_api_event_handler.h>
-#include <cord_flow/flow_point/cord_l2_raw_socket_flow_point.h>
-#include <cord_flow/memory/cord_memory.h>
-#include <cord_flow/match/cord_match.h>
-#include <cord_flow/action/cord_action.h>
-#include <cord_flow/table/cord_lpm.h>
+#include <cord_sdk/event_handler/cord_linux_api_event_handler.h>
+#include <cord_sdk/flow_point/cord_l2_raw_socket_flow_point.h>
+#include <cord_sdk/memory/cord_memory.h>
+#include <cord_sdk/match/cord_match.h>
+#include <cord_sdk/action/cord_action.h>
+#include <cord_sdk/table/cord_lpm.h>
 #include <cord_error.h>
 #include <arpa/inet.h>
 

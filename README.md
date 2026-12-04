@@ -3,8 +3,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![C Standard](https://img.shields.io/badge/C-C23-blue.svg)](https://en.wikipedia.org/wiki/C23_%28C_standard_revision%29)
 [![Build System](https://img.shields.io/badge/Build-CMake-brightgreen.svg)](https://cmake.org/)
-[![Architecture](https://img.shields.io/badge/Arch-x86__64%20%7C%20ARM64%20%7C%20ARM32-orange.svg)](https://github.com/packetcord/cord-flow)
-[![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Embedded-lightgrey.svg)](https://github.com/packetcord/cord-flow)
+[![Architecture](https://img.shields.io/badge/Arch-x86__64%20%7C%20ARM64%20%7C%20ARM32-orange.svg)](https://github.com/packetcord/cord_sdk)
+[![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Embedded-lightgrey.svg)](https://github.com/packetcord/cord_sdk)
 
 **High-Performance Packet Flow Programming Framework**
 
@@ -38,8 +38,8 @@ The CORD-FLOW library relies on the Linux API epoll() event notification mechani
 
 ### Building CORD-FLOW
 ```bash
-git clone https://github.com/packetcord/cord-flow.git
-cd cord-flow
+git clone https://github.com/packetcord/cord_sdk.git
+cd cord_sdk
 mkdir build && cd build
 cmake ..
 make -j$(nproc)

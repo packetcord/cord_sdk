@@ -6,10 +6,10 @@ add_executable(l2_tpacketv3_patch_app l2_tpacketv3_patch_main.c)
 
 target_link_libraries(l2_tpacketv3_patch_app
     PRIVATE
-        cord_flow
+        cord_sdk
 )
 
 target_include_directories(l2_tpacketv3_patch_app
     PRIVATE
-        ${CMAKE_SOURCE_DIR}/modules/cord-flow/include
+        ${CMAKE_SOURCE_DIR}/modules/cord_sdk/include
 )

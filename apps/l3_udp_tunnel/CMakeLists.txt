@@ -7,20 +7,20 @@ add_executable(l3_udp_tunnel_tep_b_app l3_udp_tunnel_tep_b_main.c)
 
 target_link_libraries(l3_udp_tunnel_tep_a_app
     PRIVATE
-        cord_flow
+        cord_sdk
 )
 
 target_link_libraries(l3_udp_tunnel_tep_b_app
     PRIVATE
-        cord_flow
+        cord_sdk
 )
 
 target_include_directories(l3_udp_tunnel_tep_a_app
     PRIVATE
-        ${CMAKE_SOURCE_DIR}/modules/cord-flow/include
+        ${CMAKE_SOURCE_DIR}/modules/cord_sdk/include
 )
 
 target_include_directories(l3_udp_tunnel_tep_b_app
     PRIVATE
-        ${CMAKE_SOURCE_DIR}/modules/cord-flow/include
+        ${CMAKE_SOURCE_DIR}/modules/cord_sdk/include
 )

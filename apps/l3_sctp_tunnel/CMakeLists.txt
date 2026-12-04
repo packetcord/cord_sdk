@@ -7,20 +7,20 @@ add_executable(l3_sctp_tunnel_tep_s_app l3_sctp_tunnel_tep_s_main.c)
 
 target_link_libraries(l3_sctp_tunnel_tep_c_app
     PRIVATE
-        cord_flow
+        cord_sdk
 )
 
 target_link_libraries(l3_sctp_tunnel_tep_s_app
     PRIVATE
-        cord_flow
+        cord_sdk
 )
 
 target_include_directories(l3_sctp_tunnel_tep_c_app
     PRIVATE
-        ${CMAKE_SOURCE_DIR}/modules/cord-flow/include
+        ${CMAKE_SOURCE_DIR}/modules/cord_sdk/include
 )
 
 target_include_directories(l3_sctp_tunnel_tep_s_app
     PRIVATE
-        ${CMAKE_SOURCE_DIR}/modules/cord-flow/include
+        ${CMAKE_SOURCE_DIR}/modules/cord_sdk/include
 )

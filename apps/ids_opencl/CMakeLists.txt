@@ -17,13 +17,13 @@ target_compile_definitions(ids_opencl_app
 
 target_link_libraries(ids_opencl_app
     PRIVATE
-        cord_flow
+        cord_sdk
         OpenCL::OpenCL
 )
 
 target_include_directories(ids_opencl_app
     PRIVATE
-        ${CMAKE_SOURCE_DIR}/modules/cord-flow/include
+        ${CMAKE_SOURCE_DIR}/modules/cord_sdk/include
         ${CMAKE_CURRENT_SOURCE_DIR}/includes
 )
 

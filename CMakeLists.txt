@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(cord_flow C)
+project(cord_sdk C)
 
 if(CMAKE_C_COMPILER_ID STREQUAL "GNU" AND CMAKE_C_COMPILER_VERSION VERSION_LESS "9.1")
     set(CMAKE_C_STANDARD 11 CACHE STRING "" FORCE)
@@ -24,14 +24,14 @@ if(NOT ENABLE_XDP_DATAPLANE)
     list(FILTER SOURCES EXCLUDE REGEX ".*/xdp/.*\\.c$")
 endif()
 
-add_library(cord_flow STATIC ${SOURCES})
+add_library(cord_sdk STATIC ${SOURCES})
 
-target_include_directories(cord_flow
+target_include_directories(cord_sdk
     PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include/cord_flow>
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include/cord_sdk>
         $<INSTALL_INTERFACE:include>
-        $<INSTALL_INTERFACE:include/cord_flow>
+        $<INSTALL_INTERFACE:include/cord_sdk>
     PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
@@ -48,11 +48,11 @@ if(ENABLE_DPDK_DATAPLANE)
     message(STATUS "DPDK libraries: ${DPDK_LIBRARIES}")
     message(STATUS "libnuma: ${NUMA_LIBRARY}")
 
-    target_compile_definitions(cord_flow
+    target_compile_definitions(cord_sdk
         PUBLIC ENABLE_DPDK_DATAPLANE
         PRIVATE _POSIX_C_SOURCE=200809L _GNU_SOURCE
     )
-    target_link_libraries(cord_flow
+    target_link_libraries(cord_sdk
         PUBLIC PkgConfig::DPDK "${NUMA_LIBRARY}"
     )
 endif()
@@ -65,8 +65,8 @@ if(ENABLE_XDP_DATAPLANE)
     message(STATUS "libxdp: ${XDP_LIBRARY}")
     message(STATUS "libbpf: ${BPF_LIBRARY}")
 
-    target_compile_definitions(cord_flow PUBLIC ENABLE_XDP_DATAPLANE)
-    target_link_libraries(cord_flow PUBLIC "${XDP_LIBRARY}" "${BPF_LIBRARY}")
+    target_compile_definitions(cord_sdk PUBLIC ENABLE_XDP_DATAPLANE)
+    target_link_libraries(cord_sdk PUBLIC "${XDP_LIBRARY}" "${BPF_LIBRARY}")
 endif()
 
 if(BUILD_APPS AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/apps/CMakeLists.txt")

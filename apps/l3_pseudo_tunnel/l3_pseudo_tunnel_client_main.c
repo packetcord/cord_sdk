@@ -2,11 +2,11 @@
 // Note: This is a preliminary demo, to be re-written...
 //
 
-#include <cord_flow/flow_point/cord_l3_stack_inject_flow_point.h>
-#include <cord_flow/protocol_headers/cord_protocol_headers.h>
-#include <cord_flow/match/cord_match.h>
-#include <cord_flow/action/cord_action.h>
-#include <cord_flow/cord_retval.h>
+#include <cord_sdk/flow_point/cord_l3_stack_inject_flow_point.h>
+#include <cord_sdk/protocol_headers/cord_protocol_headers.h>
+#include <cord_sdk/match/cord_match.h>
+#include <cord_sdk/action/cord_action.h>
+#include <cord_sdk/cord_retval.h>
 
 #define MTU_SIZE            1420
 

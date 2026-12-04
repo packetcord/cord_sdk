@@ -6,10 +6,10 @@ add_executable(l2_patch_dot1q_app l2_patch_dot1q_main.c)
 
 target_link_libraries(l2_patch_dot1q_app
     PRIVATE
-        cord_flow
+        cord_sdk
 )
 
 target_include_directories(l2_patch_dot1q_app
     PRIVATE
-        ${CMAKE_SOURCE_DIR}/modules/cord-flow/include
+        ${CMAKE_SOURCE_DIR}/modules/cord_sdk/include
 )

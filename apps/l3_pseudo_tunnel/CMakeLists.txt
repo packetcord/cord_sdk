@@ -6,22 +6,22 @@ add_executable(l3_pseudo_tunnel_tep_app l3_pseudo_tunnel_tep_main.c)
 
 target_link_libraries(l3_pseudo_tunnel_tep_app
     PRIVATE
-        cord_flow
+        cord_sdk
 )
 
 target_include_directories(l3_pseudo_tunnel_tep_app
     PRIVATE
-        ${CMAKE_SOURCE_DIR}/modules/cord-flow/include
+        ${CMAKE_SOURCE_DIR}/modules/cord_sdk/include
 )
 
 add_executable(l3_pseudo_tunnel_client_app l3_pseudo_tunnel_client_main.c)
 
 target_link_libraries(l3_pseudo_tunnel_client_app
     PRIVATE
-        cord_flow
+        cord_sdk
 )
 
 target_include_directories(l3_pseudo_tunnel_client_app
     PRIVATE
-        ${CMAKE_SOURCE_DIR}/modules/cord-flow/include
+        ${CMAKE_SOURCE_DIR}/modules/cord_sdk/include
 )

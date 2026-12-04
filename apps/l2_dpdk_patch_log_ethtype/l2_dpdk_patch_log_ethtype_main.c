@@ -1,9 +1,9 @@
 #ifdef ENABLE_DPDK_DATAPLANE
 
-#include <cord_flow/memory/cord_memory.h>
-#include <cord_flow/match/cord_match.h>
-#include <cord_flow/eal_initer/cord_eal_initer.h>
-#include <cord_flow/flow_point/cord_dpdk_flow_point.h>
+#include <cord_sdk/memory/cord_memory.h>
+#include <cord_sdk/match/cord_match.h>
+#include <cord_sdk/eal_initer/cord_eal_initer.h>
+#include <cord_sdk/flow_point/cord_dpdk_flow_point.h>
 #include <cord_error.h>
 #include <cord_retval.h>
 #include <cord_type.h>

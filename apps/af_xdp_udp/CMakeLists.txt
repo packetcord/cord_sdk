@@ -26,22 +26,22 @@ add_executable(af_xdp_udp_a_mlx5_app af_xdp_udp_a_mlx5_main.c)
 
 target_link_libraries(af_xdp_udp_a_app
     PRIVATE
-        cord_flow
+        cord_sdk
 )
 
 target_link_libraries(af_xdp_udp_a_mlx5_app
     PRIVATE
-        cord_flow
+        cord_sdk
 )
 
 target_include_directories(af_xdp_udp_a_app
     PRIVATE
-        ${CMAKE_SOURCE_DIR}/modules/cord-flow/include
+        ${CMAKE_SOURCE_DIR}/modules/cord_sdk/include
 )
 
 target_include_directories(af_xdp_udp_a_mlx5_app
     PRIVATE
-        ${CMAKE_SOURCE_DIR}/modules/cord-flow/include
+        ${CMAKE_SOURCE_DIR}/modules/cord_sdk/include
 )
 
 add_executable(af_xdp_udp_b_app af_xdp_udp_b_main.c)
@@ -49,20 +49,20 @@ add_executable(af_xdp_udp_b_mlx5_app af_xdp_udp_b_mlx5_main.c)
 
 target_link_libraries(af_xdp_udp_b_app
     PRIVATE
-        cord_flow
+        cord_sdk
 )
 
 target_link_libraries(af_xdp_udp_b_mlx5_app
     PRIVATE
-        cord_flow
+        cord_sdk
 )
 
 target_include_directories(af_xdp_udp_b_app
     PRIVATE
-        ${CMAKE_SOURCE_DIR}/modules/cord-flow/include
+        ${CMAKE_SOURCE_DIR}/modules/cord_sdk/include
 )
 
 target_include_directories(af_xdp_udp_b_mlx5_app
     PRIVATE
-        ${CMAKE_SOURCE_DIR}/modules/cord-flow/include
+        ${CMAKE_SOURCE_DIR}/modules/cord_sdk/include
 )

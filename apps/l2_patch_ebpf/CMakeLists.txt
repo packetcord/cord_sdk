@@ -9,13 +9,13 @@ add_executable(l2_patch_ebpf_app l2_patch_ebpf_main.c)
 
 target_link_libraries(l2_patch_ebpf_app
     PRIVATE
-        cord_flow
+        cord_sdk
         ${LIBBPF_LIBRARIES}
 )
 
 target_include_directories(l2_patch_ebpf_app
     PRIVATE
-        ${CMAKE_SOURCE_DIR}/modules/cord-flow/include
+        ${CMAKE_SOURCE_DIR}/modules/cord_sdk/include
         ${LIBBPF_INCLUDE_DIRS}
 )
 

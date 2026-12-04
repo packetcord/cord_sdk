@@ -6,11 +6,11 @@ add_executable(l2_switch_app l2_switch_main.c)
 
 target_link_libraries(l2_switch_app
     PRIVATE
-        cord_flow
+        cord_sdk
         # -static # Adding for 'compatibility' when running on Alpile (musl)
 )
 
 target_include_directories(l2_switch_app
     PRIVATE
-        ${CMAKE_SOURCE_DIR}/modules/cord-flow/include
+        ${CMAKE_SOURCE_DIR}/modules/cord_sdk/include
 )
