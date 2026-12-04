@@ -10,7 +10,6 @@ add_subdirectory(l2_switch)
 add_subdirectory(l3_router)
 add_subdirectory(l2_patch)
 add_subdirectory(l2_patch_log_ethtype)
-add_subdirectory(l2_patch_dot1q)
 add_subdirectory(l2_patch_cbpf)
 
 if(ENABLE_EBPF)
@@ -32,6 +31,7 @@ if(ENABLE_XDP_DATAPLANE)
 
   if(ENABLE_EBPF)
     add_subdirectory(l2_xdp_ebpf)
+    add_subdirectory(af_xdp_udp)
   endif()
 endif()
 
