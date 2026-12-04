@@ -1,4 +1,4 @@
-# CORD-FLOW
+# CORD SDK
 
 The PacketCord network programming SDK.
 
