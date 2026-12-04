@@ -1,5 +1,8 @@
 #include <action/cord_action.h>
 #include <stdint.h>
+#ifdef ENABLE_DPDK_DATAPLANE
+#include <rte_ether.h>
+#endif
 
 //
 // Compare

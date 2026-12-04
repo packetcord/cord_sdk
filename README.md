@@ -10,8 +10,6 @@
 
 A modular component of the PacketCord.io ecosystem, providing comprehensive abstractions for packet processing with receive-match-action-transmit logic. Designed for cross-platform deployment from high-end servers to resource-constrained embedded system and specialised network hardware.
 
----
-
 ## Components
 
 ### FlowPoint
@@ -46,29 +44,3 @@ mkdir build && cd build
 cmake ..
 make -j$(nproc)
 ```
-
----
-
-## Related Projects
-
-CORD-FLOW is part of the **[PacketCord.io](https://github.com/packetcord/packetcord.io)** framework, which comprises three main components:
-
-- **[CORD-FLOW](https://github.com/packetcord/cord-flow)** - High-performance packet flow programming (this repository)
-- **[CORD-CRYPTO](https://github.com/packetcord/cord-crypto)** - Cryptographic operations and security primitives
-  - **[cord-aes-cipher](https://github.com/packetcord/cord-aes-cipher)** - Hardware-accelerated AES implementation
-- **[CORD-CRAFT](https://github.com/packetcord/cord-craft)** - Network packet crafting and generation tools
-
----
-
-## License
-
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
-
----
-
-<div align="center">
-
-[![GitHub Stars](https://img.shields.io/github/stars/packetcord/cord-flow?style=social)](https://github.com/packetcord/cord-flow)
-[![GitHub Forks](https://img.shields.io/github/forks/packetcord/cord-flow?style=social)](https://github.com/packetcord/cord-flow)
-
-</div>
