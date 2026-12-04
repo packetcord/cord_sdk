@@ -12,6 +12,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 option(ENABLE_DPDK_DATAPLANE "Enable DPDK dataplane support" OFF)
 option(ENABLE_XDP_DATAPLANE "Enable AF_XDP dataplane support" OFF)
+option(BUILD_APPS "Build example applications in apps/" ON)
 
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/*.c")
 
@@ -66,4 +67,8 @@ if(ENABLE_XDP_DATAPLANE)
 
     target_compile_definitions(cord_flow PUBLIC ENABLE_XDP_DATAPLANE)
     target_link_libraries(cord_flow PUBLIC "${XDP_LIBRARY}" "${BPF_LIBRARY}")
+endif()
+
+if(BUILD_APPS AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/apps/CMakeLists.txt")
+    add_subdirectory(apps)
 endif()
