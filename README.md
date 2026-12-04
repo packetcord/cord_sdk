@@ -1,46 +1,33 @@
 # CORD-FLOW
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![C Standard](https://img.shields.io/badge/C-C23-blue.svg)](https://en.wikipedia.org/wiki/C23_%28C_standard_revision%29)
-[![Build System](https://img.shields.io/badge/Build-CMake-brightgreen.svg)](https://cmake.org/)
-[![Architecture](https://img.shields.io/badge/Arch-x86__64%20%7C%20ARM64%20%7C%20ARM32-orange.svg)](https://github.com/packetcord/cord_sdk)
-[![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Embedded-lightgrey.svg)](https://github.com/packetcord/cord_sdk)
+The PacketCord network programming SDK.
 
-**High-Performance Packet Flow Programming Framework**
+## Example application
+Iniside the *apps* directory.
 
-A modular component of the PacketCord.io ecosystem, providing comprehensive abstractions for packet processing with receive-match-action-transmit logic. Designed for cross-platform deployment from high-end servers to resource-constrained embedded system and specialised network hardware.
-
-## Components
-
-### FlowPoint
-Network ingress/egress abstractions supporting multiple backend technologies:
-
-- DPDK FlowPoint
-- L2 Custom FlowPoint
-- L2 Raw Socket FlowPoint
-- L2 TPACKETv3 FlowPoint
-- L3 Raw Socket FlowPoint
-- L3 Stack Inject FlowPoint
-- L4 UDP FlowPoint
-- L4 TCP FlowPoint
-- L4 SCTP FlowPoint
-- XDP FlowPoint
-
-### EventHandler
-The CORD-FLOW library relies on the Linux API epoll() event notification mechanism and the DPDK RTE_ETH_FOREACH_DEV (port) loop to handle the input packets entering a flow point. In addition to this, there is also a skeleton for implementing a custom event handler.
-
-## Build Instructions
-
-### Prerequisites
-- **CMake** 3.16 or higher
-- **GCC** with C23 support
-- **Linux** development headers
-
-### Building CORD-FLOW
+## Build (default)
 ```bash
 git clone https://github.com/packetcord/cord_sdk.git
 cd cord_sdk
 mkdir build && cd build
 cmake ..
-make -j$(nproc)
+make
+```
+
+## Build (with DPDK support)
+```bash
+git clone https://github.com/packetcord/cord_sdk.git
+cd cord_sdk
+mkdir build && cd build
+cmake .. -DENABLE_DPDK_DATAPLANE=ON --fresh
+make
+```
+
+## Build (with XPD and eBPF support)
+```bash
+git clone https://github.com/packetcord/cord_sdk.git
+cd cord_sdk
+mkdir build && cd build
+cmake .. -DENABLE_XDP_DATAPLANE=ON -DENABLE_EBPF=ON --fresh
+make
 ```
