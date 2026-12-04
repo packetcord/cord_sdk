@@ -38,9 +38,7 @@ typedef struct CordL3StackInjectFlowPoint
     struct in6_addr ipv6_dst_addr;
 } CordL3StackInjectFlowPoint;
 
-void CordL3StackInjectFlowPoint_ctor(CordL3StackInjectFlowPoint * const self,
-                                     uint8_t id);
-
+void CordL3StackInjectFlowPoint_ctor(CordL3StackInjectFlowPoint * const self, uint8_t id);
 void CordL3StackInjectFlowPoint_dtor(CordL3StackInjectFlowPoint * const self);
 
 #define CORD_L3_STACK_INJECT_FLOW_POINT_SET_TARGET_IPV4_VCALL(self, ipv4_addr)  (*(((CordL3StackInjectFlowPoint *)self)->vptr->set_target_ipv4))((self), (ipv4_addr))
