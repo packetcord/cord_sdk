@@ -461,9 +461,7 @@ uint8_t cord_get_field_ipv6_version(const cord_ipv6_hdr_t *ip6)
 
 uint8_t cord_get_field_ipv6_version_ntohl(const cord_ipv6_hdr_t *ip6)
 {
-    uint32_t first_word = *(const uint32_t*)ip6;
-    uint32_t first_word_host = cord_ntohl(first_word);
-    return (first_word_host >> 28) & 0x0F;
+    return ((((const uint8_t *)(ip6))[0] >> 4) & 0x0F);
 }
 
 uint8_t cord_get_field_ipv6_traffic_class(const cord_ipv6_hdr_t *ip6)
