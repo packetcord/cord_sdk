@@ -2,7 +2,7 @@
 
 The PacketCord network programming SDK.
 
-## Example application
+## Example applications
 Iniside the *apps* directory.
 
 ## Build (default)
